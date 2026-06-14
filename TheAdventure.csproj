@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -6,12 +6,24 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <RootNamespace>TheAdventure</RootNamespace>
     </PropertyGroup>
+
+    <ItemGroup>
+      <Compile Remove="TheAdventure.Core\**" />
+      <EmbeddedResource Remove="TheAdventure.Core\**" />
+      <None Remove="TheAdventure.Core\**" />
+    </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="Silk.NET.Input.Sdl" Version="2.23.0" />
       <PackageReference Include="Silk.NET.SDL" Version="2.23.0" />
       <PackageReference Include="Silk.NET.Windowing.Sdl" Version="2.23.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="TheAdventure.Core\TheAdventure.Core.csproj" />
     </ItemGroup>
 
 </Project>

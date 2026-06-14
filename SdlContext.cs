@@ -37,11 +37,11 @@ public class SdlContext : INativeContext
 
         if (RuntimeInformation.OSArchitecture == Architecture.X64)
         {
-            _nativeLibrary = NativeLibrary.Load(Path.Combine(runtimesPath, platform + "-x64", "native", libraryName));
+            _nativeLibrary = LoadNativeLibrary(Path.Combine(runtimesPath, platform + "-x64", "native", libraryName), runtimesPath);
         }
         else if (RuntimeInformation.OSArchitecture == Architecture.X86)
         {
-            _nativeLibrary = NativeLibrary.Load(Path.Combine(runtimesPath, platform + "-x86", "native", libraryName));
+            _nativeLibrary = LoadNativeLibrary(Path.Combine(runtimesPath, platform + "-x86", "native", libraryName), runtimesPath);
         }
         else if (RuntimeInformation.OSArchitecture == Architecture.Arm64)
         {
@@ -50,11 +50,25 @@ public class SdlContext : INativeContext
                 throw new PlatformNotSupportedException("ARM64 is not supported on Linux.");
             }
 
-            _nativeLibrary = NativeLibrary.Load(Path.Combine(runtimesPath, platform + "-arm", "native", libraryName));
+            _nativeLibrary = LoadNativeLibrary(Path.Combine(runtimesPath, platform + "-arm", "native", libraryName), runtimesPath);
         }
         else
         {
             throw new PlatformNotSupportedException("Only x64, x86, and ARM64 are supported.");
+        }
+    }
+
+    private static IntPtr LoadNativeLibrary(string path, string runtimesPath)
+    {
+        try
+        {
+            return NativeLibrary.Load(path);
+        }
+        catch (DllNotFoundException ex)
+        {
+            throw new DllNotFoundException(
+                $"Nu am gasit biblioteca SDL2 la '{path}'. Ruleaza jocul din folderul bin complet (inclusiv subfolderul runtimes) sau foloseste 'dotnet run' din ProjectSkeleton.",
+                ex);
         }
     }
 
