@@ -18,6 +18,8 @@ dotnet run --project .\TheAdventure.csproj
 
 The game opens an 800×800 window.
 
+[text](C:\Users\AdrianBurlacu\Documents\proiecte\Proiect_c#\Poza_2048.png)
+
 ## Controls
 
 | Key | Action |
